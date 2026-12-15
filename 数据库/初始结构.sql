@@ -1,0 +1,141 @@
+CREATE TABLE IF NOT EXISTS areas (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(80) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS members (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  area INT NOT NULL,
+  name VARCHAR(80) NOT NULL,
+  roles JSON NOT NULL,
+  primaryOwner TINYINT NOT NULL DEFAULT 0,
+  UNIQUE KEY area_member(area,name),
+  FOREIGN KEY (area) REFERENCES areas(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS leads (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  area INT NOT NULL,
+  author INT NOT NULL,
+  owner INT NOT NULL,
+  customer VARCHAR(120) NOT NULL,
+  content TEXT NOT NULL,
+  background TEXT NOT NULL,
+  tags VARCHAR(200) NOT NULL,
+  occurred DATE NOT NULL,
+  created DATETIME NOT NULL,
+  status VARCHAR(20) NOT NULL,
+  reviewOn DATE NULL,
+  revision INT NOT NULL DEFAULT 1,
+  KEY inbox(area,status,reviewOn),
+  FOREIGN KEY (area) REFERENCES areas(id),
+  FOREIGN KEY (author) REFERENCES members(id),
+  FOREIGN KEY (owner) REFERENCES members(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS materials (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  leadId INT NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  payload MEDIUMBLOB NOT NULL,
+  FOREIGN KEY (leadId) REFERENCES leads(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS activities (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  actor INT NOT NULL,
+  kind VARCHAR(30) NOT NULL,
+  body TEXT NOT NULL,
+  created DATETIME NOT NULL,
+  FOREIGN KEY (actor) REFERENCES members(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS activity_leads (
+  activityId INT NOT NULL,
+  leadId INT NOT NULL,
+  PRIMARY KEY(activityId,leadId),
+  FOREIGN KEY (activityId) REFERENCES activities(id),
+  FOREIGN KEY (leadId) REFERENCES leads(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS requests (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  area INT NOT NULL,
+  issuer INT NOT NULL,
+  assignee INT NOT NULL,
+  question TEXT NOT NULL,
+  due DATE NOT NULL,
+  created DATETIME NOT NULL,
+  answer TEXT NULL,
+  replied DATETIME NULL,
+  FOREIGN KEY (area) REFERENCES areas(id),
+  FOREIGN KEY (issuer) REFERENCES members(id),
+  FOREIGN KEY (assignee) REFERENCES members(id),
+  KEY pending(area,assignee,replied)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS request_leads (
+  requestId INT NOT NULL,
+  leadId INT NOT NULL,
+  PRIMARY KEY(requestId,leadId),
+  FOREIGN KEY (requestId) REFERENCES requests(id),
+  FOREIGN KEY (leadId) REFERENCES leads(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS projects (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  area INT NOT NULL,
+  publisher INT NOT NULL,
+  code VARCHAR(50) NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  customer VARCHAR(120) NOT NULL,
+  summary TEXT NOT NULL,
+  launched DATE NOT NULL,
+  created DATETIME NOT NULL,
+  UNIQUE KEY project_code(area,code),
+  FOREIGN KEY (area) REFERENCES areas(id),
+  FOREIGN KEY (publisher) REFERENCES members(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS claims (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  projectId INT NOT NULL,
+  applicant INT NOT NULL,
+  reason TEXT NOT NULL,
+  status VARCHAR(20) NOT NULL,
+  revision INT NOT NULL DEFAULT 1,
+  created DATETIME NOT NULL,
+  updated DATETIME NOT NULL,
+  UNIQUE KEY personal(projectId,applicant),
+  FOREIGN KEY (projectId) REFERENCES projects(id),
+  FOREIGN KEY (applicant) REFERENCES members(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS evidence (
+  claimId INT NOT NULL,
+  leadId INT NOT NULL,
+  related TINYINT NULL,
+  PRIMARY KEY(claimId,leadId),
+  FOREIGN KEY (claimId) REFERENCES claims(id),
+  FOREIGN KEY (leadId) REFERENCES leads(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS decisions (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  claimId INT NOT NULL,
+  actor INT NOT NULL,
+  outcome VARCHAR(20) NOT NULL,
+  body TEXT NOT NULL,
+  evidenceIds JSON NOT NULL,
+  created DATETIME NOT NULL,
+  FOREIGN KEY (claimId) REFERENCES claims(id),
+  FOREIGN KEY (actor) REFERENCES members(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS receipts (
+  actor INT NOT NULL,
+  token CHAR(36) NOT NULL,
+  resultId INT NOT NULL,
+  PRIMARY KEY(actor,token),
+  FOREIGN KEY (actor) REFERENCES members(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,8 +1,19 @@
 {
   "name": "opportunity-hub",
   "private": true,
-  "description": "opportunity-hub 的文档、任务与决策记录检查工具",
+  "description": "商机汇 · 线索登记、联合研判与项目公示",
   "scripts": {
+    "db:local": "node 数据库/本机.ts",
+    "db:stop": "node 数据库/本机.ts --stop",
+    "db:init": "node 数据库/建库.ts",
+    "db:sample": "node 数据库/建库.ts --sample",
+    "db:check": "node 数据库/结构.ts",
+    "simulate": "node 服务/模拟.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "pnpm run typecheck && vite build",
+    "start": "node 服务/入口.ts",
+    "demo": "pnpm run db:local && pnpm run db:init && pnpm run simulate && pnpm run build && pnpm start",
+    "test": "node --test 测试/业务.test.ts",
     "change-scope": "node scripts/change-scope.ts",
     "verify-tasks": "node scripts/verify-tasks.ts",
     "test:gates": "node --test scripts/tests/gates.test.ts",
@@ -39,9 +50,21 @@
   "type": "module",
   "devDependencies": {
     "@types/mdast": "^4.0.4",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "js-yaml": "^5.5.0",
     "mdast-util-from-markdown": "^2.1.0",
     "mdast-util-gfm": "^3.1.0",
-    "micromark-extension-gfm": "^3.0.0"
+    "micromark-extension-gfm": "^3.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  },
+  "dependencies": {
+    "lucide-react": "^1.91.0",
+    "mysql2": "^3.26.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   }
 }

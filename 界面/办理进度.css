@@ -1,0 +1,195 @@
+.flow {
+  container-type: inline-size;
+  margin: 18px 0;
+  font-size: 13px;
+}
+.flow ol {
+  padding: 0;
+  margin: 0 -4px 14px;
+  list-style: none;
+  display: flex;
+}
+.flow li {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.flow li > button,
+.flow li > div {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 5px 0;
+  border-radius: 8px;
+  gap: 2px;
+  color: var(--muted);
+}
+.flow li > button:hover,
+.flow li > button[aria-expanded='true'] {
+  background: #eff8f4;
+}
+.flow-dot {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f3f6f5;
+  border: 1px solid #d9e3df;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.flow-dot svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.4;
+}
+.flow li:not(:first-child)::before,
+.flow li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  height: 2px;
+  width: calc(50% - 18px);
+  background: #dbe6e1;
+  pointer-events: none;
+}
+.flow li:not(:first-child)::before {
+  left: 0;
+}
+.flow li:not(:last-child)::after {
+  right: 0;
+}
+.flow .done:not(:last-child)::after,
+.flow .done:not(:first-child)::before,
+.flow .now:not(:first-child)::before {
+  background: #32a181;
+}
+.flow .done .flow-dot {
+  color: var(--brand);
+  background: var(--accent);
+  border-color: transparent;
+}
+.flow .done .flow-label {
+  color: var(--ink);
+}
+.flow .now .flow-dot {
+  color: #fff;
+  background: var(--brand);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--accent);
+}
+.flow .now .flow-label,
+.flow .now .flow-person {
+  color: var(--brand);
+  font-weight: 600;
+}
+.flow-person {
+  font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.flow-work,
+.flow-history {
+  padding: 14px 16px;
+  border-radius: 11px;
+}
+.flow-work {
+  background: #eff8f4;
+  border: 1px solid #d6eae1;
+}
+.flow-work strong {
+  font-size: 14px;
+  color: #105942;
+}
+.flow p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.flow-history {
+  background: #f6f8f8;
+  margin: 0 0 10px;
+}
+.flow-history small {
+  margin-left: 6px;
+}
+.flow-work .tools,
+.flow-work > .btn {
+  margin-top: 12px;
+}
+.flow-work .tools:empty {
+  display: none;
+}
+.flow-work .btn:not(.primary) {
+  border-color: #c9e0d6;
+}
+.aux-actions {
+  margin: 16px 0;
+}
+.aux-actions summary {
+  color: var(--brand);
+  font-size: 13px;
+}
+.aux-actions .tools {
+  margin-top: 4px;
+}
+.flow-fold {
+  margin: 20px 0;
+}
+.flow-fold summary {
+  font-weight: 600;
+}
+@container (max-width:377px) {
+  .flow-label {
+    font-size: 12px;
+  }
+  .flow-work {
+    padding: 12px;
+  }
+  .flow-work .tools {
+    gap: 5px;
+  }
+  .flow-work .tools .btn {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .flow-work .tools svg {
+    display: none;
+  }
+}
+@container (max-width:290px) {
+  .flow ol {
+    flex-direction: column;
+  }
+  .flow li > div,
+  .flow li > button {
+    flex-direction: row;
+    gap: 10px;
+    min-height: 42px;
+    padding: 4px 8px;
+  }
+  .flow li .flow-dot {
+    margin: 0;
+    width: 24px;
+    height: 24px;
+  }
+  .flow-person {
+    margin-left: auto;
+  }
+  .flow li:not(:last-child)::after,
+  .flow li:not(:first-child)::before {
+    width: 2px;
+    left: 19px;
+    height: calc(50% - 15px);
+    top: 0;
+  }
+  .flow li:not(:last-child)::after {
+    top: auto;
+    bottom: 0;
+  }
+}

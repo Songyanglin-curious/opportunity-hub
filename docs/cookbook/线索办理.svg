@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="590" viewBox="0 0 544 590" role="img" aria-labelledby="title desc">
+  <title id="title">线索报上去以后，谁来办？</title>
+  <desc id="desc">苏清禾登记，林知夏接收。信息够就办结。缺信息时请江一帆核实，回复后交回林知夏。苏清禾在我提交的记录中查看反馈。</desc>
+  <defs>
+    <marker id="down" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#208164" d="M0 0 7 3.5 0 7Z"/></marker>
+    <marker id="side" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#5079be" d="M0 0 7 3.5 0 7Z"/></marker>
+  </defs>
+  <rect width="544" height="590" rx="18" fill="#f4f8f7"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#27413c">
+    <text x="20" y="40" font-size="24" font-weight="bold" fill="#123c32">线索报上去以后，谁来办？</text>
+    <g fill="#fff" stroke="#bed8cf">
+      <rect x="20" y="66" width="276" height="88" rx="12"/>
+      <rect x="20" y="196" width="276" height="106" rx="12" fill="#e2f5ed" stroke="#65ae97"/>
+      <rect x="20" y="346" width="276" height="88" rx="12"/>
+      <rect x="20" y="474" width="504" height="94" rx="12"/>
+    </g>
+    <g fill="none" stroke="#208164" stroke-width="2" marker-end="url(#down)">
+      <path d="M158 154v37"/><path d="M158 302v39"/><path d="M158 434v35"/>
+    </g>
+    <g font-size="17" fill="#136b54">
+      <text x="174" y="181">自动送达</text>
+      <text x="174" y="330">信息够了</text>
+      <text x="174" y="460">反馈给提交人</text>
+    </g>
+    <g font-size="21" font-weight="bold" fill="#105844">
+      <text x="38" y="100">苏清禾　登记线索</text>
+      <text x="38" y="236">林知夏　接收线索</text>
+      <text x="38" y="381">林知夏　办结</text>
+      <text x="38" y="510">苏清禾　查看反馈</text>
+    </g>
+    <text x="38" y="132">写下客户原话，点「提交线索」</text>
+    <text x="38" y="271">打开「我的待办」看具体需求</text>
+    <text x="38" y="412">点「办结」，写清怎么处理</text>
+    <text x="38" y="544">线索中心 → 我提交的 → 打开线索看办结反馈</text>
+    <rect x="338" y="117" width="186" height="212" rx="12" fill="#eaf1ff" stroke="#b2c9ed"/>
+    <g stroke="#5079be" stroke-width="2" marker-end="url(#side)" fill="none">
+      <path d="M296 218h37"/><path d="M338 280h-37"/>
+    </g>
+    <g fill="#2b599e" text-anchor="middle">
+      <text x="431" y="151" font-weight="bold">缺信息才走这步</text>
+      <text x="431" y="187">林知夏</text>
+      <text x="431" y="213">点「请求核实」</text>
+      <path d="M431 224v21" fill="none" stroke="#5079be" stroke-width="2" marker-end="url(#side)"/>
+      <text x="431" y="275">江一帆</text>
+      <text x="431" y="302">点「提交回复」</text>
+    </g>
+    <g fill="#526b65" font-size="17" text-anchor="middle">
+      <text x="431" y="372" font-weight="bold">要等一段时间？</text>
+      <text x="431" y="400">林知夏点「安排复看」</text>
+      <text x="431" y="427">到期再回到待办</text>
+    </g>
+  </g>
+</svg>
