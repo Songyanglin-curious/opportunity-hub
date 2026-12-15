@@ -1,0 +1,9 @@
+# 凭据与本地私有文件不入库
+secrets*
+*.secret.*
+.env*
+!.env.example
+*.key
+*.pem
+*.local.*
+本地/
