@@ -4,7 +4,7 @@
 
 ## 执行入口
 
-在项目根目录按[命令清单](../../package.json)运行 `pnpm run` 命令。模板未配置 CI 或 Git hooks；以下入口都需要人或 Agent 按变更范围调用。项目根是独立 Git 工作树且有可解析的基线提交时，检查结果才完整；尚未初始化 Git 时，`verify-change-docs`、`verify-repository-references` 和空的归档校验会明确报告跳过，其余检查仍按本地文件执行。检查从不借用父目录仓库的历史。
+在项目根按[命令清单](../../package.json)调用。未配置 CI 或 Git hooks。无独立 Git 仓库时，文档影响、提交引用、空归档检查会报告跳过，其他检查按本地文件执行。不要借用父目录历史。
 
 | 要核对什么 | 本地入口 |
 |---|---|
@@ -26,7 +26,7 @@
 | `verify-module-readmes` | 模块与模块组的摘要；模块限制章节或有效豁免，模块组不得含限制章节 |
 | `verify-module-groups` | 模块组职责表的链接须指向真实模块或模块组；排除模块专属章节 |
 | `verify-subsystem-pages` | 模块组、未列入组的模块，须链接所属子系统或登记带理由的豁免；关联存在不等于语义同步 |
-| `verify-doc-refs` | 在已配置源码范围检查指向文档和 Note 的仓库相对路径；不是对所有语言和所有字符串的解析器 |
+| `verify-doc-refs` | 检查[源码](../../scripts/README.md#已知限制与暂缓工作)（含 `.vue`、`.cs`）中 `docs/` 和 `.agents/notes/` 的 Markdown 路径。支持中文，跳过含空格和拼接路径，报告文件及引用数 |
 | `verify-persistence-records` | [持久化记录](../persistence-changes/README.md)的位置、元数据、章节、机器声明、digest 语法、前驱引用和历史格式的伴生 schema；不比较真实数据 |
 | `verify-generated-docs` | 生成区域的开始与结束标记配对、不嵌套，清单有生产者；不验证内容新鲜度 |
 | `verify-md-wrap` / `verify-md-links` | 段落一个物理行；相对链接及 Markdown 锚点可解析，不检查外部网站可达性 |
@@ -36,7 +36,7 @@
 
 ## 清单与接入配置
 
-- [变更影响规则](../../scripts/change-doc-rules.json)：模板不带路径映射，接入项目按真实所有者配置。`when` 匹配改动，`owners` 指向已有文档。`remind` 只提示；`require` 在普通模式下也不阻断，只有 `--strict` 且命中规则、缺少归属文档改动时才失败。`--strict` 不会升级 `remind`；`pnpm run verify-change-docs --list-rules` 可查看实际规则，无须比较 Git 历史。
+- [变更影响规则](../../scripts/change-doc-rules.json)：提醒核对办理规则、前后端说明和持久化索引。`when` 匹配改动，`owners` 指向已有文档。`remind` 只提示。仅在 `--strict` 下命中 `require` 且缺少归属文档改动时失败。`pnpm run verify-change-docs --list-rules` 可离线列出规则，无需 Git。
 - [预算清单](../../scripts/doc-budgets.manifest.json)：登记常驻文档，而不是给所有参考资料统一限字。调整方式见[字数预算](../AGENTS.md#wordcount-budgets)。
 - [生成区域清单](../../scripts/generated-docs.manifest.json)：有生成区域时登记文档与生产者。是否及时重新生成由生产者的验证负责。
 - [限制章节豁免](../../scripts/module-readme-limitations.allowlist.json)、[子系统关联豁免](../../scripts/subsystem-page-exemptions.json)：无适用契约时按需登记真实路径与理由；不为通过检查而建空页。

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { connect } from '../服务/存储.ts'
+import { connect } from './store.ts'
 import type { RowDataPacket } from 'mysql2/promise'
 
 const id = '2026-12-15-商机汇初始结构'

@@ -1,13 +1,13 @@
-# opportunity-hub 项目架构
+# 商机汇项目架构
 
-[本机服务](../服务/README.md)提供网页和 HTTP 接口。[流程进度](../共享/流程.ts)依据[业务契约](../共享/契约.ts)和[可见范围](subsystems/商机汇.md)计算。
+[Vue 前端](../frontend/README.md)与 [.NET 10 API](../backend/README.md)独立构建。开发时 Vite 转发同源请求，演示时 API 也提供前端构建产物。后端从路由和 C# 模型输出 [OpenAPI](../frontend/openapi.json)，[生成器](../frontend/scripts/generate.mjs)据此生成前端类型。修改接口后运行 `pnpm contract:generate` 和 `pnpm contract:check`。
 
 | 修改方向 | 入口 |
 |---|---|
-| 交互和统计 | [React 入口](../界面/入口.tsx)组织[工作台](../界面/工作台.tsx)、[线索中心](../界面/线索中心.tsx)和[项目公示](../界面/项目公示.tsx) |
-| 业务读写 | [HTTP 入口](../服务/入口.ts)调用[查询](../服务/查询.ts)和[操作](../服务/操作.ts)，后者委派给线索或公示处理器 |
-| 存储 | [存储层](../服务/存储.ts)管理 MySQL 连接和事务，[建表语句](../数据库/初始结构.sql)与[基线](persistence-changes/README.md)共同约束结构 |
-| 验证 | [模拟程序](../服务/模拟.ts)从空工作范围发起命令，[业务测试](../测试/业务.test.ts)在独立测试库验证权限、并发和结果 |
+| 交互和统计 | [路由](../frontend/src/main.ts)组织页面。[Pinia](../frontend/src/store.ts)协调身份、快照和办理结果，[进度](../frontend/src/progress.ts)按[可见范围](subsystems/商机汇.md)计算 |
+| 业务读写 | [HTTP](../backend/Hub.Api/Api/Endpoints.cs)调用[查询](../backend/Hub.Api/Application/Queries.cs)和[操作](../backend/Hub.Api/Application/Actions.cs)，[领域规则](../backend/Hub.Api/Domain/Rules.cs)校验输入 |
+| 存储 | [数据访问](../backend/Hub.Api/Infrastructure/Database.cs)管理 MySQL 连接和事务，[建表语句](../数据库/初始结构.sql)与[基线](persistence-changes/README.md)约束结构 |
+| 验证 | [模拟程序](../backend/Hub.Api/Demo/Simulation.cs)从空范围发起命令，[业务测试](../tests/http.test.ts)在独立库验证权限、并发和结果 |
 
 ## 本地检查如何运行
 

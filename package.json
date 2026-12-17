@@ -8,12 +8,13 @@
     "db:init": "node 数据库/建库.ts",
     "db:sample": "node 数据库/建库.ts --sample",
     "db:check": "node 数据库/结构.ts",
-    "simulate": "node 服务/模拟.ts",
-    "typecheck": "tsc --noEmit",
-    "build": "pnpm run typecheck && vite build",
-    "start": "node 服务/入口.ts",
-    "demo": "pnpm run db:local && pnpm run db:init && pnpm run simulate && pnpm run build && pnpm start",
-    "test": "node --test 测试/业务.test.ts",
+    "simulate": "dotnet run --project backend/Hub.Api --no-launch-profile -- --simulate",
+    "typecheck": "tsc --noEmit && pnpm --dir frontend run typecheck",
+    "build": "tsc --noEmit && dotnet build backend && pnpm --dir frontend run build",
+    "start": "dotnet backend/Hub.Api/bin/Debug/net10.0/Hub.Api.dll",
+    "demo": "pnpm run db:local && pnpm run db:init && pnpm run build && pnpm run simulate && pnpm start",
+    "test": "dotnet test backend && pnpm --dir frontend test && node --test --test-concurrency=1 tests/*.test.ts",
+    "test:browser": "pnpm run build && node tests/runBrowser.ts",
     "change-scope": "node scripts/change-scope.ts",
     "verify-tasks": "node scripts/verify-tasks.ts",
     "test:gates": "node --test scripts/tests/gates.test.ts",
@@ -34,7 +35,9 @@
     "verify-generated-docs": "node scripts/verify-generated-docs.ts",
     "verify-change-docs": "node scripts/verify-change-docs.ts",
     "test:docs": "node scripts/verify-doc-metadata.ts && node scripts/verify-module-readmes.ts && node scripts/verify-module-groups.ts && node scripts/verify-subsystem-pages.ts && node scripts/verify-doc-refs.ts && node scripts/verify-persistence-records.ts && node scripts/verify-generated-docs.ts && node scripts/verify-md-wrap.ts && node scripts/verify-md-links.ts && node scripts/verify-repository-references.ts && node scripts/verify-doc-budgets.ts && node scripts/verify-change-docs.ts",
-    "test:notes": "node scripts/verify-agent-note-classification.ts && node scripts/verify-agent-note-format.ts && node scripts/verify-archived-agent-notes.ts"
+    "test:notes": "node scripts/verify-agent-note-classification.ts && node scripts/verify-agent-note-format.ts && node scripts/verify-archived-agent-notes.ts",
+    "contract:generate": "dotnet run --project backend/Hub.Api --no-launch-profile -- --export ../../frontend/openapi.json && pnpm --dir frontend api:generate",
+    "contract:check": "dotnet run --project backend/Hub.Api --no-launch-profile -- --check ../../frontend/openapi.json && pnpm --dir frontend api:check"
   },
   "engines": {
     "node": ">=22.18.0"
@@ -49,22 +52,16 @@
   "packageManager": "pnpm@11.24.0",
   "type": "module",
   "devDependencies": {
+    "@playwright/cli": "0.1.26",
     "@types/mdast": "^4.0.4",
     "@types/node": "^24.19.5",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
     "js-yaml": "^5.5.0",
     "mdast-util-from-markdown": "^2.1.0",
     "mdast-util-gfm": "^3.1.0",
     "micromark-extension-gfm": "^3.0.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.3"
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "lucide-react": "^1.91.0",
-    "mysql2": "^3.26.6",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "zod": "^4.6.7"
+    "mysql2": "^3.26.6"
   }
 }

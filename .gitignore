@@ -6,3 +6,9 @@ node_modules/
 dist/
 .playwright-cli/
 output/playwright/
+backend/**/bin/
+backend/**/obj/
+backend/**/TestResults/
+.vs/
+*.user
+coverage/

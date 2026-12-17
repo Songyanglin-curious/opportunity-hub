@@ -32,6 +32,7 @@
 |---|---|
 | [文档](documentation.md) | Markdown、模块文档、Agent Note、说明文字 |
 | [脚本与门禁](scripts.md) | 检查脚本、清单、诊断输出 |
+| [HTTP 接口](接口.md) | 请求体上限与错误响应 |
 
 ## 使用
 

@@ -1,0 +1,1462 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Hub.Api | v1",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/instance": {
+      "head": {
+        "tags": [
+          "Hub.Api"
+        ],
+        "operationId": "Instance",
+        "parameters": [
+          {
+            "name": "X-Hub",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "enum": [
+                "demo"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "X-Opportunity-Hub": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/api/people": {
+      "get": {
+        "tags": [
+          "Hub.Api"
+        ],
+        "operationId": "People",
+        "parameters": [
+          {
+            "name": "X-Hub",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "enum": [
+                "demo"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Actor"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/snapshot": {
+      "get": {
+        "tags": [
+          "Hub.Api"
+        ],
+        "operationId": "Snapshot",
+        "parameters": [
+          {
+            "name": "X-Hub",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "enum": [
+                "demo"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Actor",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/materials/{id}": {
+      "get": {
+        "tags": [
+          "Endpoints"
+        ],
+        "operationId": "Material",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "X-Hub",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "enum": [
+                "demo"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Actor",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/actions": {
+      "post": {
+        "tags": [
+          "Endpoints"
+        ],
+        "operationId": "Action",
+        "parameters": [
+          {
+            "name": "X-Hub",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "enum": [
+                "demo"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Actor",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccessCatalog": {
+        "required": [
+          "roles",
+          "extraPermissions"
+        ],
+        "type": "object",
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoleDefinition"
+            }
+          },
+          "extraPermissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Permission"
+            }
+          }
+        }
+      },
+      "ActionResult": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Actor": {
+        "required": [
+          "id",
+          "name",
+          "area",
+          "areaName",
+          "permissions",
+          "primaryOwner",
+          "roles"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "area": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "areaName": {
+            "type": "string"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Permission"
+            }
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            }
+          },
+          "primaryOwner": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Claim": {
+        "required": [
+          "id",
+          "projectId",
+          "applicant",
+          "reason",
+          "revision",
+          "status",
+          "created",
+          "updated"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "projectId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "applicant": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status": {
+            "enum": [
+              "待初审",
+              "待复核",
+              "待补充",
+              "未关联",
+              "已认定",
+              "未认定"
+            ],
+            "type": "string"
+          },
+          "created": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+            "type": "string",
+            "description": "北京时间"
+          },
+          "updated": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+            "type": "string",
+            "description": "北京时间"
+          }
+        }
+      },
+      "Command": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CommandSubmit"
+          },
+          {
+            "$ref": "#/components/schemas/CommandAppend"
+          },
+          {
+            "$ref": "#/components/schemas/CommandProcessLeads"
+          },
+          {
+            "$ref": "#/components/schemas/CommandReply"
+          },
+          {
+            "$ref": "#/components/schemas/CommandPublish"
+          },
+          {
+            "$ref": "#/components/schemas/CommandApply"
+          },
+          {
+            "$ref": "#/components/schemas/CommandJudge"
+          },
+          {
+            "$ref": "#/components/schemas/CommandSetRoles"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "submit": "#/components/schemas/CommandSubmit",
+            "append": "#/components/schemas/CommandAppend",
+            "process": "#/components/schemas/CommandProcessLeads",
+            "reply": "#/components/schemas/CommandReply",
+            "publish": "#/components/schemas/CommandPublish",
+            "apply": "#/components/schemas/CommandApply",
+            "judge": "#/components/schemas/CommandJudge",
+            "roles": "#/components/schemas/CommandSetRoles"
+          }
+        }
+      },
+      "CommandAppend": {
+        "required": [
+          "lead",
+          "body",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "append"
+            ],
+            "type": "string"
+          },
+          "lead": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "body": {
+            "type": "string"
+          },
+          "material": {
+            "$ref": "#/components/schemas/Material"
+          }
+        }
+      },
+      "CommandApply": {
+        "required": [
+          "projectId",
+          "ids",
+          "reason",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "apply"
+            ],
+            "type": "string"
+          },
+          "projectId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ids": {
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CommandJudge": {
+        "required": [
+          "claim",
+          "step",
+          "result",
+          "body",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "judge"
+            ],
+            "type": "string"
+          },
+          "claim": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "step": {
+            "$ref": "#/components/schemas/Step"
+          },
+          "result": {
+            "$ref": "#/components/schemas/Verdict"
+          },
+          "body": {
+            "type": "string"
+          },
+          "ids": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      },
+      "CommandProcessLeads": {
+        "required": [
+          "op",
+          "leads",
+          "body",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "process"
+            ],
+            "type": "string"
+          },
+          "op": {
+            "$ref": "#/components/schemas/Operation"
+          },
+          "leads": {
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            }
+          },
+          "body": {
+            "type": "string"
+          },
+          "target": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "CommandPublish": {
+        "required": [
+          "code",
+          "name",
+          "customer",
+          "summary",
+          "launched",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "publish"
+            ],
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "customer": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "launched": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "CommandReply": {
+        "required": [
+          "id",
+          "body",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "reply"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      },
+      "CommandSetRoles": {
+        "required": [
+          "member",
+          "roles",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "roles"
+            ],
+            "type": "string"
+          },
+          "member": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "roles": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            }
+          },
+          "excludedPermissions": {
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Permission"
+            }
+          },
+          "extraPermissions": {
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Permission"
+            }
+          }
+        }
+      },
+      "CommandSubmit": {
+        "required": [
+          "content",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "submit"
+            ],
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "customer": {
+            "type": "string"
+          },
+          "background": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "string"
+          },
+          "occurred": {
+            "type": "string",
+            "format": "date"
+          },
+          "material": {
+            "$ref": "#/components/schemas/Material"
+          }
+        }
+      },
+      "DailyTotal": {
+        "required": [
+          "date",
+          "total"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Decision": {
+        "required": [
+          "id",
+          "claimId",
+          "actor",
+          "outcome",
+          "body",
+          "evidenceIds",
+          "created"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "claimId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "actor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "created": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+            "type": "string",
+            "description": "北京时间"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "EventItem": {
+        "required": [
+          "id",
+          "leadId",
+          "actor",
+          "kind",
+          "body",
+          "created"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "leadId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "actor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "created": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+            "type": "string",
+            "description": "北京时间"
+          }
+        }
+      },
+      "Evidence": {
+        "required": [
+          "claimId",
+          "leadId",
+          "customer",
+          "content",
+          "created",
+          "related"
+        ],
+        "type": "object",
+        "properties": {
+          "claimId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "leadId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customer": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "created": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+            "type": "string",
+            "description": "北京时间"
+          },
+          "related": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "FileInfoItem": {
+        "required": [
+          "id",
+          "leadId",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "leadId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Lead": {
+        "required": [
+          "id",
+          "area",
+          "author",
+          "owner",
+          "customer",
+          "content",
+          "background",
+          "tags",
+          "occurred",
+          "created",
+          "status",
+          "reviewOn",
+          "revision"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "area": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "author": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "owner": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customer": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "background": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "string"
+          },
+          "occurred": {
+            "type": "string",
+            "format": "date"
+          },
+          "created": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+            "type": "string",
+            "description": "北京时间"
+          },
+          "status": {
+            "enum": [
+              "待研判",
+              "核实中",
+              "待复看",
+              "已办结"
+            ],
+            "type": "string"
+          },
+          "reviewOn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Material": {
+        "required": [
+          "name",
+          "base64"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "base64": {
+            "maxLength": 2796204,
+            "type": "string",
+            "description": "Base64，解码后不超过 2 MB"
+          }
+        }
+      },
+      "Operation": {
+        "enum": [
+          "close",
+          "defer",
+          "reopen",
+          "assign",
+          "ask",
+          "tag"
+        ],
+        "type": "string"
+      },
+      "Permission": {
+        "enum": [
+          "submit",
+          "review",
+          "assist",
+          "publish",
+          "audit",
+          "confirm",
+          "stats",
+          "admin"
+        ],
+        "type": "string"
+      },
+      "Project": {
+        "required": [
+          "id",
+          "area",
+          "publisher",
+          "code",
+          "name",
+          "customer",
+          "summary",
+          "launched",
+          "created"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "area": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "publisher": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "customer": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "launched": {
+            "type": "string",
+            "format": "date"
+          },
+          "created": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+            "type": "string",
+            "description": "北京时间"
+          }
+        }
+      },
+      "Reference": {
+        "required": [
+          "id",
+          "revision"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "RequestItem": {
+        "required": [
+          "id",
+          "area",
+          "issuer",
+          "assignee",
+          "question",
+          "answer",
+          "due",
+          "created",
+          "replied",
+          "ids"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "area": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "issuer": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "assignee": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "question": {
+            "type": "string"
+          },
+          "answer": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "due": {
+            "type": "string",
+            "format": "date"
+          },
+          "created": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+            "type": "string",
+            "description": "北京时间"
+          },
+          "replied": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "北京时间"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      },
+      "Role": {
+        "enum": [
+          "employee",
+          "analyst",
+          "projectOwner",
+          "contributionReviewer",
+          "administrator"
+        ],
+        "type": "string"
+      },
+      "RoleDefinition": {
+        "required": [
+          "role",
+          "permissions"
+        ],
+        "type": "object",
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Permission"
+            }
+          }
+        }
+      },
+      "Snapshot": {
+        "required": [
+          "today",
+          "me",
+          "members",
+          "leads",
+          "events",
+          "files",
+          "requests",
+          "projects",
+          "claims",
+          "evidence",
+          "decisions",
+          "stats",
+          "access"
+        ],
+        "type": "object",
+        "properties": {
+          "today": {
+            "type": "string",
+            "format": "date"
+          },
+          "me": {
+            "$ref": "#/components/schemas/Actor"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Actor"
+            }
+          },
+          "leads": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Lead"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventItem"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileInfoItem"
+            }
+          },
+          "requests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RequestItem"
+            }
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Project"
+            }
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            }
+          },
+          "decisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Decision"
+            }
+          },
+          "stats": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Statistics"
+              }
+            ]
+          },
+          "access": {
+            "$ref": "#/components/schemas/AccessCatalog"
+          }
+        }
+      },
+      "StageTotal": {
+        "required": [
+          "status",
+          "total"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "待研判",
+              "核实中",
+              "待复看",
+              "已办结"
+            ],
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Statistics": {
+        "required": [
+          "days",
+          "stages",
+          "requests",
+          "applications",
+          "related",
+          "recognized"
+        ],
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DailyTotal"
+            }
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StageTotal"
+            }
+          },
+          "requests": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "applications": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "related": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "recognized": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Step": {
+        "enum": [
+          "audit",
+          "confirm"
+        ],
+        "type": "string"
+      },
+      "Verdict": {
+        "enum": [
+          "return",
+          "accept",
+          "reject"
+        ],
+        "type": "string"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Hub.Api"
+    },
+    {
+      "name": "Endpoints"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "opportunity-hub-frontend",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.24.0",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "pnpm run typecheck && vite build",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "api:generate": "node scripts/generate.mjs",
+    "api:check": "node scripts/generate.mjs --check"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.92.0",
+    "axios": "^1.22.0",
+    "naive-ui": "^2.45.3",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.1"
+  }
+}

@@ -10,7 +10,7 @@ kind: "module"
 
 ## 能力说明
 
-门禁覆盖文档元数据与模块关联、链接与锚点、段落换行、提交号引用、字数预算、持久化记录、生成区域、任务和 Agent Note 分类与归档；`change-scope` 报告相对基线的已提交、暂存、未暂存与未跟踪路径；关键检查与工具配有失败路径测试。
+门禁覆盖文档结构与引用、任务和 Note、持久化、生成区域及文档影响。`change-scope` 报告已提交、暂存、未暂存与未跟踪路径。
 
 ### 适用场景
 
@@ -35,7 +35,7 @@ pnpm run verify-doc-budgets --list
 pnpm run verify-change-docs --list-rules
 ```
 
-成功时打印摘要并以 0 退出；失败时向 stderr 输出每条违规并以非零退出。`verify-change-docs` 默认只提示，`--strict` 只执行 `require` 规则；`--list-rules` 不需要 Git。
+`verify-change-docs` 默认提示，`--strict` 执行 `require` 规则，`--list-rules` 可离线查分级。
 
 ### 配置
 
@@ -70,7 +70,7 @@ pnpm run verify-change-docs --list-rules
 
 ### 依赖关系
 
-入口脚本依赖 `governance-paths.ts`、`doc-tooling.ts`、`repo-files.ts`、`markdown.ts`、`doc-units.ts`、`agent-note-tree.ts` 和 `archived-agent-notes.ts`；这些模块只依赖 Node 标准库与 `mdast`、`js-yaml` 依赖。门禁之间不互相导入，避免检查顺序影响结果。
+入口复用 Markdown、路径、字数及归档模块和 Node、`mdast`、`js-yaml`。
 
 ### 源码导航
 
@@ -80,7 +80,7 @@ pnpm run verify-change-docs --list-rules
 | `verify-module-readmes.ts` | 模块摘要与限制章节 |
 | `verify-module-groups.ts` | 模块组职责表与禁写章节 |
 | `verify-subsystem-pages.ts` | 模块或模块组到子系统页的关联 |
-| `verify-doc-refs.ts` | 源码注释中的文档路径引用 |
+| `verify-doc-refs.ts` | 源码中的文档与 Note 路径 |
 | `verify-persistence-records.ts` | 持久化记录的位置、声明与 schema 伴生 |
 | `verify-generated-docs.ts` | 生成区域标记与生产者声明 |
 | `verify-md-wrap.ts`、`verify-md-links.ts` | 段落物理行、相对链接与锚点 |
@@ -104,9 +104,9 @@ pnpm run verify-change-docs --list-rules
 ## 已知限制与暂缓工作
 
 - 不检查文档中的代码示例、类型等价或图表语法；接入项目按自身技术栈补充。
-- 源码文档引用只扫描 `src/`、`app/`、`scripts/` 与已列出的扩展名；其他语言或目录需在同一检查中配置。
+- [源码引用检查](verify-doc-refs.ts)扫描 `frontend/`、`backend/`、`tests/`、数据库、`src/`、`app/`、`scripts/` 和根目录 `*.ts`，含 Vue、C#。跳过依赖、构建产物、生成类型和 `scripts/tests/`。
 - 模块类文档按 `kind` 发现；未声明元数据的 README 不进入检查，由评审发现。
-- `verify-change-docs` 只按路径匹配归属文档，不能判断改动是否影响语义；模板不带规则，`--strict` 需项目自行声明 `require` 后才有效。
+- `verify-change-docs` 提醒核对产品规则、前后端说明及持久化索引。`updated` 仅表示文档随同变更，内容是否同步由评审判断。
 - 回归测试覆盖代表性失败路径，不覆盖每条规则与每个分支；字数口径是跨语言近似值。
 
 ## 开发备注

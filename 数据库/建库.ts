@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import type { RowDataPacket } from 'mysql2/promise'
-import { connect, migrate } from '../服务/存储.ts'
+import { connect, migrate } from './store.ts'
 const pool = connect()
 try {
   await migrate(pool)

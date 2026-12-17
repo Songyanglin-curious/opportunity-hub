@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "ES2023",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "types": ["node", "vite/client"],
+    "types": ["node"],
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
@@ -12,8 +12,7 @@
     "moduleResolution": "Bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
-    "erasableSyntaxOnly": true,
-    "jsx": "react-jsx"
+    "erasableSyntaxOnly": true
   },
-  "include": ["服务", "数据库", "共享", "界面", "测试", "vite.config.ts"]
+  "include": ["数据库", "tests"]
 }

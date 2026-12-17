@@ -1,4 +1,56 @@
 {
   "version": 1,
-  "rules": []
+  "rules": [
+    {
+      "when": [
+        "frontend/src/**/*.vue",
+        "frontend/src/**/*.ts",
+        "frontend/openapi.json",
+        "backend/Hub.Api/Application/**/*.cs",
+        "backend/Hub.Api/Domain/**/*.cs",
+        "backend/Hub.Api/Api/**/*.cs"
+      ],
+      "owners": ["docs/subsystems/商机汇.md"],
+      "level": "remind",
+      "reason": "核对办理流程、权限和可见范围是否改变。"
+    },
+    {
+      "when": [
+        ".env.example",
+        "数据库/本机.ts",
+        "数据库/store.ts",
+        "backend/Hub.Api/Program.cs",
+        "backend/Hub.Api/Infrastructure/**/*.cs",
+        "backend/Hub.Api/Api/**/*.cs",
+        "backend/Hub.Api/Wire.cs",
+        "backend/Hub.Api/Demo/**/*.cs",
+        "package.json"
+      ],
+      "owners": ["backend/README.md"],
+      "level": "remind",
+      "reason": "核对启停、连接配置和 HTTP 接口的使用说明。"
+    },
+    {
+      "when": [
+        "frontend/vite.config.ts",
+        "frontend/package.json",
+        "frontend/scripts/**/*.mjs",
+        "frontend/src/api.ts",
+        "frontend/src/store.ts",
+        "frontend/openapi.json",
+        "backend/Hub.Api/Api/Contract.cs",
+        "tests/browser.js",
+        "tests/runBrowser.ts"
+      ],
+      "owners": ["frontend/README.md"],
+      "level": "remind",
+      "reason": "核对前端启动、同源代理和接口类型生成说明。"
+    },
+    {
+      "when": ["数据库/初始结构.sql"],
+      "owners": ["docs/persistence-changes/README.md"],
+      "level": "remind",
+      "reason": "核对结构变化是否需要新增兼容性记录并更新索引。"
+    }
+  ]
 }

@@ -5,7 +5,7 @@
  */
 
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
+import { readFileSync, copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { test } from 'node:test'
@@ -78,6 +78,81 @@ function initGit(current: Workspace, commit = false): void {
 function cleanup(current: Workspace): void {
   rmSync(current.dir, { recursive: true, force: true })
 }
+
+test('verify-doc-refs checks Chinese document and Note paths in project sources', () => {
+  const sources = [
+    'frontend/src/pages/Leads.vue', 'frontend/src/progress.ts', 'backend/Hub.Api/Program.cs',
+    'backend/Hub.Tests/ContractTests.cs', '数据库/建库.ts', 'tests/http.test.ts', 'vite.config.ts',
+  ]
+  const current = workspace({
+    'docs/AGENTS.md': '',
+    '.agents/notes/README.md': '',
+    'docs/指南/换机开发.md': '',
+    '.agents/notes/implemented/process/命名.md': '',
+    'scripts/tests/fixture.ts': '// docs/夹具.md',
+    'frontend/dist/output.js': '// docs/产物.md',
+    'frontend/src/generated/api.ts': '// docs/生成类型.md',
+    'backend/Hub.Api/bin/Debug/Generated.cs': '// docs/编译产物.md',
+    'backend/Hub.Tests/obj/Generated.cs': '// docs/中间文件.md',
+    'dist/output.js': '// docs/产物.md',
+    'scripts/node_modules/demo/index.ts': '// docs/依赖.md',
+  })
+  try {
+    for (const file of sources) {
+      const path = join(current.dir, file)
+      mkdirSync(dirname(path), { recursive: true })
+      writeFileSync(path, [
+        '// 参阅 docs/指南/换机开发.md#启动。',
+        '// .agents/notes/implemented/process/命名.md',
+        '// https://example.org/docs/外部.md 和 docs/其他.mdx',
+      ].join('\n'))
+    }
+    const valid = current.run('verify-doc-refs.ts')
+    assert.equal(valid.status, 0, valid.stderr)
+    for (const file of sources) {
+      writeFileSync(join(current.dir, file), '// 参阅 docs/指南/缺失.md。\n// .agents/notes/缺失.md\n')
+    }
+    const broken = current.run('verify-doc-refs.ts')
+    assert.equal(broken.status, 1, broken.stdout)
+    for (const file of sources) {
+      assert.ok(broken.stderr.includes(file + ':1: documentation reference does not exist: docs/指南/缺失.md'), broken.stderr)
+      assert.ok(broken.stderr.includes(file + ':2: documentation reference does not exist: .agents/notes/缺失.md'), broken.stderr)
+    }
+  } finally {
+    cleanup(current)
+  }
+})
+
+test('project ownership rules cover the Vue, C# and database entry points', () => {
+  const current = workspace({
+    '.gitignore': 'node_modules/\n',
+    'scripts/change-doc-rules.json': readFileSync(join(REPO_ROOT, 'scripts/change-doc-rules.json'), 'utf8'),
+    'docs/subsystems/商机汇.md': '# 业务规则\n',
+    'docs/persistence-changes/README.md': '# 持久化\n',
+    'backend/README.md': '# 服务\n',
+    'frontend/README.md': '# 页面\n',
+  })
+  try {
+    initGit(current, true)
+    for (const [path, owner] of [
+      ['frontend/src/pages/Leads.vue', 'docs/subsystems/商机汇.md'],
+      ['backend/Hub.Api/Domain/Rules.cs', 'docs/subsystems/商机汇.md'],
+      ['backend/Hub.Api/Infrastructure/Settings.cs', 'backend/README.md'],
+      ['frontend/vite.config.ts', 'frontend/README.md'],
+      ['数据库/初始结构.sql', 'docs/persistence-changes/README.md'],
+    ]) {
+      const file = join(current.dir, path)
+      mkdirSync(dirname(file), { recursive: true })
+      writeFileSync(file, 'changed')
+      const result = current.run('verify-change-docs.ts', ['--strict'])
+      assert.equal(result.status, 0, result.stderr)
+      assert.ok(result.stdout.includes(owner), result.stdout)
+      rmSync(file)
+    }
+  } finally {
+    cleanup(current)
+  }
+})
 
 test('verify-md-links rejects a missing relative target', () => {
   const current = workspace({ 'docs/bad.md': '# Bad\n\n[missing](missing.md)\n' })
