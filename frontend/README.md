@@ -76,4 +76,6 @@ Node.js 22.18 以上和 pnpm 11.24.0。根目录安装会同时安装前端。�
 
 本目录运行 `pnpm test` 验证异常恢复和流程计算。仓库根执行 `pnpm test:browser` 由[启动器](../tests/runBrowser.ts)在独立测试库生成临时范围，使用已安装的 Chrome 执行[两条业务流程](../tests/browser.js)。
 
+修改办理资格或审核提示时，按[退回申请检查指南](../docs/cookbook/检查退回后的办理资格.md)核对角色变化后的实际操作。
+
 </details>

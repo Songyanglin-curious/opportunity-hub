@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "instructions",
+      "title": "指令、设计与评审",
+      "when": ["AGENTS.md", ".agents/skills/**/*", "docs/AGENTS.md"],
+      "verify": ["用一个未点名专业领域的真实目标和一个不该触发的相邻任务试跑，检查产物、权限边界和用户负担。"],
+      "scripts": ["test:docs"]
+    },
+    {
+      "id": "governance",
+      "title": "工具行为与适用范围",
+      "when": ["scripts/**/*", "package.json", "pnpm-lock.yaml", ".github/workflows/**/*"],
+      "verify": ["先确认目标文件会被发现。用应通过与应拒绝的样例核对退出码和定位，检查独立仓库。"],
+      "scripts": ["test:tools", "test:gates", "test:docs"]
+    },
+    {
+      "id": "knowledge",
+      "title": "项目约定与交接",
+      "when": [
+        "docs/**/*",
+        "README.md",
+        ".agents/notes/**/*",
+        "dev-tasks/**/*",
+        "dev-inputs/**/*",
+        "frontend/README.md",
+        "backend/README.md"
+      ],
+      "verify": ["从入口找到当前依据，区分原始输入、已定要求和待证假设。核对相对链接与状态。"],
+      "scripts": ["test:docs", "test:notes", "verify-tasks"]
+    },
+    {
+      "id": "access",
+      "title": "身份、权限和责任",
+      "when": [
+        "backend/Hub.Api/Domain/*.cs",
+        "backend/Hub.Api/Application/*.cs",
+        "backend/Hub.Api/Api/*.cs",
+        "backend/Hub.Api/Wire.cs",
+        "backend/Hub.Api/Demo/*.cs",
+        "backend/Hub.Api/Infrastructure/Database.cs",
+        "frontend/src/access.ts",
+        "frontend/src/domain.ts",
+        "frontend/src/api.ts",
+        "frontend/src/workflow.ts",
+        "frontend/src/store.ts",
+        "frontend/src/progress.ts",
+        "frontend/src/App.vue",
+        "frontend/src/components/EditRoles.vue",
+        "frontend/src/components/PanelHost.vue",
+        "frontend/src/components/Updates.vue",
+        "frontend/src/pages/*.vue",
+        "frontend/src/leads/**/*.vue",
+        "frontend/src/projects/**/*.vue",
+        "backend/Hub.Tests/AccessTests.cs",
+        "frontend/tests/access.test.ts",
+        "tests/http.test.ts",
+        "tests/browser.js",
+        "tests/fixtures.ts",
+        "frontend/tests/access-fixture.ts",
+        "frontend/tests/handoff*.ts",
+        "frontend/scripts/audit-handoff.mjs",
+        "frontend/tests/store.test.ts"
+      ],
+      "verify": ["分清身份、可办理者和当前责任人。检查换岗、兼岗、自审和未结业务，正反两种操作次序都要看。", "逐项核对待办、详情动作和服务端允许的结果。保持授权组合不等于业务可以继续。"],
+      "scripts": ["test", "test:browser", "audit:handoff"]
+    },
+    {
+      "id": "flow",
+      "title": "流转与真实记录",
+      "when": [
+        "backend/Hub.Api/Application/*.cs",
+        "backend/Hub.Api/Domain/*.cs",
+        "backend/Hub.Api/Demo/*.cs",
+        "frontend/src/workflow.ts",
+        "frontend/src/progress.ts",
+        "frontend/src/domain.ts",
+        "frontend/src/store.ts",
+        "frontend/src/leads/**/*.vue",
+        "frontend/src/projects/**/*.vue",
+        "frontend/src/components/Flow.vue",
+        "frontend/src/access.ts",
+        "frontend/src/components/EditRoles.vue",
+        "frontend/src/components/Updates.vue",
+        "frontend/src/pages/*.vue",
+        "frontend/tests/progress.test.ts",
+        "tests/**/*.ts",
+        "tests/browser.js",
+        "frontend/tests/handoff*.ts",
+        "frontend/scripts/audit-handoff.mjs",
+        "frontend/tests/store.test.ts"
+      ],
+      "verify": ["从不同身份核对同一单据由谁继续、实际经过哪些步骤。区分共同办理和指派，检查退回、转交、重开后是否有去处。", "拿一条未按演示顺序发生的业务复核目标，注明尚未证明的真实使用效果。"],
+      "scripts": ["test", "test:browser", "audit:handoff"]
+    },
+    {
+      "id": "interaction",
+      "title": "实际交互与组件一致性",
+      "when": [
+        "frontend/src/**/*.vue",
+        "frontend/src/**/*.css",
+        "frontend/src/main.ts",
+        "frontend/src/router.ts",
+        "frontend/src/assets/**/*",
+        "frontend/package.json",
+        "tests/browser.js",
+        "frontend/index.html",
+        "frontend/public/**/*",
+        "frontend/tests/handoff*.ts",
+        "frontend/vite.config.ts"
+      ],
+      "verify": ["以首次使用者的目标检查操作入口、切换身份与反馈。桌面和窄屏都要看展开、错误和禁用等相关状态。", "新旧截图一致只说明外观保留。核对组件约定和例外，区分脚本能点通与人能独立办理。"],
+      "scripts": ["build", "test:browser"]
+    },
+    {
+      "id": "api",
+      "title": "调用方与契约",
+      "when": [
+        "backend/Hub.Api/Api/**/*.cs",
+        "backend/Hub.Api/Program.cs",
+        "backend/Hub.Api/Domain/*.cs",
+        "backend/Hub.Api/Wire.cs",
+        "backend/Hub.Tests/ContractTests.cs",
+        "frontend/src/api.ts",
+        "frontend/src/store.ts",
+        "frontend/src/generated/**/*",
+        "frontend/openapi.json",
+        "frontend/scripts/generate.mjs",
+        "frontend/tests/contract.test.ts",
+        "tests/client.ts"
+      ],
+      "verify": ["对照客户端、API 与生成契约，核对边界错误、重试和旧调用方。"],
+      "scripts": ["contract:check", "test"]
+    },
+    {
+      "id": "data",
+      "title": "持久化与运行环境",
+      "when": [
+        "数据库/**/*",
+        "backend/Hub.Api/Infrastructure/**/*.cs",
+        "backend/Hub.Api/Demo/*.cs",
+        "backend/Hub.Api/Program.cs",
+        "tests/fixtures.ts",
+        "tests/startup.test.ts",
+        "backend/Hub.Api/Application/*.cs"
+      ],
+      "verify": ["检查受影响表、范围隔离、历史兼容和写入原子性。真实结构与回退先用隔离库验证，保留原有数据。"],
+      "scripts": ["test", "db:check"]
+    },
+    {
+      "id": "build",
+      "title": "构建和测试入口",
+      "when": [
+        ".gitignore",
+        ".gitattributes",
+        "*.json",
+        "*.yaml",
+        "backend/**/*.csproj",
+        "backend/**/*.slnx",
+        "backend/**/packages.lock.json",
+        "frontend/package.json",
+        "frontend/pnpm-lock.yaml",
+        "frontend/tsconfig.json",
+        "frontend/vite.config.ts"
+      ],
+      "verify": ["区分业务与治理工具的依赖，验证独立构建和运行入口。检查新增的文件、测试和生成产物是否被正确纳入。"],
+      "scripts": ["build", "test", "contract:check"]
+    }
+  ]
+}

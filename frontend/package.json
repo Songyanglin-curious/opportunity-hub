@@ -8,6 +8,7 @@
     "typecheck": "vue-tsc --noEmit",
     "build": "pnpm run typecheck && vite build",
     "test": "vitest run",
+    "audit:handoff": "node scripts/audit-handoff.mjs",
     "preview": "vite preview",
     "api:generate": "node scripts/generate.mjs",
     "api:check": "node scripts/generate.mjs --check"

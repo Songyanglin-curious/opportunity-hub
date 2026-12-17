@@ -12,6 +12,7 @@
 | 任务状态、位置、必需章节与引用 | `pnpm run verify-tasks`，规则见[任务规则](../../dev-tasks/README.md) |
 | Note 分类、格式与归档封印 | `pnpm run test:notes`；分别由 `verify-agent-note-classification`、`verify-agent-note-format`、`verify-archived-agent-notes` 检查，规则见 [Agent Note](../../.agents/notes/README.md) |
 | 改动路径 | `pnpm run change-scope --base <ref>`，将 `<ref>` 替换为项目中可解析的基线 |
+| 选择验证 | [专业检查](../cookbook/按目标与变更选择专业检查.md)与文档影响共用路径匹配。只提示，业务另验 |
 | 门禁或范围工具本身的回归 | `pnpm run test:gates` 或 `pnpm run test:tools`；不是接入项目的业务测试 |
 
 检查默认不写文件。归档时显式使用 `verify-archived-agent-notes --write` 才会写入新封印；已有封印不得改写。出现违规时按非零退出和具体诊断修正。零条记录、零条规则或跳过某项检查，不代表已验证该类内容。

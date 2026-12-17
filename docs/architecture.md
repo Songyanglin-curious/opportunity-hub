@@ -18,6 +18,7 @@
 | 文档检查规则与清单 | 查阅[文档门禁](subsystems/documentation-gates.md)，在[门禁测试](../scripts/tests/gates.test.ts)中验证失败路径 |
 | 任务与决策记录的目录或状态 | 分别核对[任务路径与状态](../scripts/governance-paths.ts)和[决策记录目录树](../scripts/agent-note-tree.ts)，运行[对应检查](../AGENTS.md#检查入口) |
 | Git 变更范围的计算 | 对照[范围脚本](../scripts/change-scope.ts)与[范围测试](../scripts/tests/change-scope.test.ts) |
+| 专业设计与验证 | [设计评审](../.agents/skills/design-review/SKILL.md)核对目标，[专业检查选择](cookbook/按目标与变更选择专业检查.md)提示跨模块影响 |
 
 ## 研发资料归属
 

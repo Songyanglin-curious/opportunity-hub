@@ -60,6 +60,7 @@ pnpm run verify-tasks
 | 确认修改范围和检查要求 | 阅读 [协作规则](AGENTS.md) 和 [项目架构](docs/architecture.md) |
 | 整理第一项需求 | 将外部原文放入 [研发输入](dev-inputs/README.md)。需要跨回合跟进时，按 [任务规则](dev-tasks/README.md) 记录目标、范围和验收方式 |
 | 记录系统行为或设计决定 | 按 [文档标准](docs/AGENTS.md) 记录当前行为，把长期取舍和理由写入 [Agent Note](.agents/notes/README.md) |
+| 设计能力或分析体验反馈 | 先用[设计评审](.agents/skills/design-review/SKILL.md)，按[专业检查指南](docs/cookbook/按目标与变更选择专业检查.md)对照[本项目清单](scripts/quality-rules.json)。[撤权后补充申请](docs/cookbook/检查退回后的办理资格.md)展示怎样核对真实组件 |
 | 评审或准备提交 | 参照 [代码评审](.agents/skills/code-review/SKILL.md) 和 [提交前检查](.agents/skills/pre-push-checks/SKILL.md) 核对变更与验证结果 |
 
 仓库尚未配置 CI 工作流、Git Hooks 或部署流程，本地检查需手动运行。研发模板的许可见 [LICENSE.template](LICENSE.template)，仅适用于模板材料。

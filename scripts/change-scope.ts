@@ -8,6 +8,7 @@ import { gitRootArgs } from './repo-files.ts'
 import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
+import { fileURLToPath } from 'node:url'
 
 const FORMAT_VERSION = 1
 const MAX_GIT_OUTPUT = 64 * 1024 * 1024
@@ -48,7 +49,7 @@ function git(args: readonly string[]): string {
 
 /** 把 ref 解析为完整的提交 ID。 */
 function resolveCommit(ref: string, label: string): string {
-  const result = spawnSync('git', [...gitRootArgs(REPO_ROOT), 'rev-parse', '--verify', `${ref}^{commit}`], {
+  const result = spawnSync('git', [...gitRootArgs(REPO_ROOT), 'rev-parse', '--verify', '--end-of-options', `${ref}^{commit}`], {
     encoding: 'utf8',
     env: { ...process.env, GIT_OPTIONAL_LOCKS: '0' },
   })
@@ -68,14 +69,16 @@ function normalize(paths: readonly string[]): string[] {
 }
 
 /** 为请求的 base 与 head 构建变更范围报告。 */
-function report(base: string, head: string): ChangeScopeReport {
+export function changeScope(base: string, head: string, includeRenameSources = false): ChangeScopeReport {
+  // 检查归属时同时考虑移走的路径；保留命令行报告原有的 Git 重命名语义。
+  const diff = includeRenameSources ? ['diff', '--no-renames'] : ['diff']
   const baseSha = resolveCommit(base, 'base')
   const headSha = resolveCommit(head, 'head')
   const mergeBaseSha = git(['merge-base', baseSha, headSha]).trim()
   const headIsCurrent = resolveCommit('HEAD', 'HEAD') === headSha
-  const committed = splitPaths(git(['diff', '--name-only', '-z', mergeBaseSha, headSha]))
-  const staged = headIsCurrent ? splitPaths(git(['diff', '--cached', '--name-only', '-z'])) : []
-  const unstaged = headIsCurrent ? splitPaths(git(['diff', '--name-only', '-z'])) : []
+  const committed = splitPaths(git([...diff, '--name-only', '-z', mergeBaseSha, headSha]))
+  const staged = headIsCurrent ? splitPaths(git([...diff, '--cached', '--name-only', '-z'])) : []
+  const unstaged = headIsCurrent ? splitPaths(git([...diff, '--name-only', '-z'])) : []
   const untracked = headIsCurrent ? splitPaths(git(['ls-files', '--others', '--exclude-standard', '-z'])) : []
   return {
     formatVersion: FORMAT_VERSION,
@@ -91,23 +94,25 @@ function report(base: string, head: string): ChangeScopeReport {
   }
 }
 
-const { values } = parseArgs({
-  args: process.argv.slice(2),
-  options: {
-    base: { type: 'string' },
-    head: { type: 'string', default: 'HEAD' },
-  },
-  strict: true,
-})
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { values } = parseArgs({
+    args: process.argv.slice(2),
+    options: {
+      base: { type: 'string' },
+      head: { type: 'string', default: 'HEAD' },
+    },
+    strict: true,
+  })
 
-if (values.base === undefined) {
-  console.error('change-scope: missing required --base <ref>')
-  process.exitCode = 1
-} else {
-  try {
-    console.log(JSON.stringify(report(values.base, values.head), null, 2))
-  } catch (error) {
-    console.error(`change-scope: ${error instanceof Error ? error.message : String(error)}`)
+  if (values.base === undefined) {
+    console.error('change-scope: missing required --base <ref>')
     process.exitCode = 1
+  } else {
+    try {
+      console.log(JSON.stringify(changeScope(values.base, values.head), null, 2))
+    } catch (error) {
+      console.error(`change-scope: ${error instanceof Error ? error.message : String(error)}`)
+      process.exitCode = 1
+    }
   }
 }

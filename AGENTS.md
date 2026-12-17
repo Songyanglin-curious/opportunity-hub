@@ -16,6 +16,7 @@
 
 | 触发 | 应做什么 |
 |---|---|
+| 新能力、跨模块变更或体验反馈 | 先用[设计评审](.agents/skills/design-review/SKILL.md)核对专业要求与反例。 |
 | 跨回合跟踪 | 按[任务管理](.agents/skills/task-management/SKILL.md)一事一份，改状态时移动原件并验证。问答、一次性小改除外。 |
 | 初始化、接管或接入模板 | 按 [project-onboarding](.agents/skills/project-onboarding/SKILL.md) 调查、合并模板、处理旧入口。架构边界与有争议的权威归属由维护者确认。 |
 | 长期取舍或 Note 规则变动 | 更新归属 Note，检查取代关系。规则变动同步 [Note 说明](.agents/notes/README.md)。运行 Note 门禁。 |
@@ -30,7 +31,7 @@
 | 用途 | 在项目根目录执行 |
 |---|---|
 | 安装依赖 | `pnpm install --frozen-lockfile` |
-| 变更范围 | `pnpm run change-scope --base <ref>` |
+| 变更与专业核对 | `pnpm run change-scope --base <ref>`、`pnpm run quality-scope --base <ref>` |
 | 文档、任务、Note | `pnpm run test:docs`、`pnpm run verify-tasks`、`pnpm run test:notes` |
 | 门禁与工具测试 | `pnpm run test:gates`、`pnpm run test:tools` |
 | 影响、预算 | `pnpm run verify-change-docs`、`pnpm run verify-doc-budgets --list` |

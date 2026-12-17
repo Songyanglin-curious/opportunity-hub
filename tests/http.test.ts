@@ -529,3 +529,31 @@ test('角色组合、单项限制与统计授权分层，保存后按新权限�
   const [rows]=await pool.query('SELECT roles FROM members WHERE id=?',[member])
   assert.deepEqual(rows,[{roles:['stats']}])
 })
+
+for (const order of ['先退回再换岗', '先换岗再退回']) {
+  test(order + '，按当前资格重提，拒绝时不改申请，恢复后可继续', async () => {
+    const [, applicant, , , , owner, , administrator] = (await createArea(pool, order + stamp))!
+    const lead = await submit(applicant)
+    const projectId = await run(owner, {
+      type: 'publish', code: 'HX-1', name: '移交测试', customer: '示例', launched: today, summary: '核对在途申请',
+    })
+    const apply: Command = { type: 'apply', ids: [lead], projectId, reason: '参与调研' }
+    const id = await run(applicant, apply)
+    const transfer = () => run(administrator, { type: 'roles', member: applicant, roles: ['analyst'] })
+    const sendBack = () =>
+      run(owner, { type: 'judge', claim: ref(id), step: 'audit', result: 'return', body: '补充材料' })
+    const steps = order === '先退回再换岗' ? [sendBack, transfer] : [transfer, sendBack]
+    for (const step of steps) await step()
+
+    const snapshot = await see(applicant)
+    assert.ok(!snapshot.me.permissions.includes('submit'))
+    const claim = snapshot.claims.find((c) => c.id === id)!
+    assert.equal(claim.status, '待补充')
+    const retry: Command = { ...apply, revision: claim.revision, reason: '已补充' }
+    await assert.rejects(run(applicant, retry), { status: 403 })
+    assert.deepEqual((await see(applicant)).claims.find((c) => c.id === id), claim)
+    await run(administrator, { type: 'roles', member: applicant, roles: ['employee'] })
+    await run(applicant, retry)
+    assert.equal((await see(applicant)).claims.find((c) => c.id === id)?.status, '待初审')
+  })
+}
